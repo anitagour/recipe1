@@ -45,7 +45,7 @@ const handleSubmit=(e)=>{
     <h1 style={{marginBottom:"20px", border:"1px solid #ccc", padding:"20px"}}>Recipe Book</h1>
    
    
-   <form >
+   <form onSubmit={handleSubmit} >
      <div style={{marginBottom:"10px"}}>
         <label>Name:</label><br />
         <input type="text" style={{width:"98%", padding:"5px"}} />
