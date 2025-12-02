@@ -11,7 +11,7 @@ export default function Recipe() {
     //  save recipes to LocalStorage
     const saveRecipes=(updateRecipes)=>{
         localStorage.setItem("recipes",JSON.stringify(updateRecipes))
-        saveRecipes(updateRecipes);
+        setRecipes(updateRecipes);
     }
 
 // lOAD recipes
@@ -20,13 +20,13 @@ export default function Recipe() {
 
 const handleSubmit=(e)=>{
    e.preventDefault();
-   if (!recipename || Ingredients || Instructions) {
+   if (!recipename || !Ingredients || !Instructions) {
      alert("Please fill all fields");
     return;
    }
    else{
     const newRecipe={
-        id:Data.now(),
+        id:Date.now(),
         name:recipename,
         Ingredients,
 
@@ -48,20 +48,20 @@ const handleSubmit=(e)=>{
    <form onSubmit={handleSubmit} >
      <div style={{marginBottom:"10px"}}>
         <label>Name:</label><br />
-        <input type="text" style={{width:"98%", padding:"5px"}} />
+        <input type="text" style={{width:"98%", padding:"5px"}} value={recipename}   onChange={(e)=>setRecipeName(e.target.value)}/>
 
     </div>
 
 
     <div style={{marginBottom:"10px"}}>
         <label>Ingredients:</label><br />
-        <input type="text" style={{width:"98%", padding:"5px"}} />
+        <input type="text" style={{width:"98%", padding:"5px"}} value={Ingredients}   onChange={(e)=>setIngredients(e.target.value)}  />
 
     </div>
 
     <div style={{marginBottom:"10px"}}>
         <label>Instructions:</label><br />
-        <input type="text" style={{width:"98%", padding:"5px"}} />
+        <input type="text" style={{width:"98%", padding:"5px"}} value={Instructions}   onChange={(e)=>setInstructions(e.target.value)} />
 
     </div>
   <button style={{padding:"5px 10px"}} type="submit"> Add Recipe</button>
